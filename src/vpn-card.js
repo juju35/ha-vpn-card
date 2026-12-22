@@ -148,10 +148,11 @@ class VpnCard extends RcCard {
     else this._render();
   }
 
-  // The peers, looked for again only when the config or the registries change, or an entity comes or goes.
+  // The peers, looked for again only when the config or the registries change, an entity comes or goes, and every minute:
+  // those written in a sensor's attributes come without any of that.
   _found() {
     const h = this._hass;
-    return rcMemo((this._memo ||= {}), "found", [this._config, h.entities, h.devices, Object.keys(h.states).length], () => vpDiscover(h, this._config));
+    return rcMemo((this._memo ||= {}), "found", [this._config, h.entities, h.devices, Object.keys(h.states).length, Math.floor(Date.now() / VP_MIN)], () => vpDiscover(h, this._config));
   }
 
   // The day of each peer (its status, else its last seen times), and the last minutes of the counters.

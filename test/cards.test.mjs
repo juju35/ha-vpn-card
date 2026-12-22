@@ -375,3 +375,16 @@ test("nothing new, no redraw; the state of another entity is not read again", as
   vp.window.tick();
   card.disconnectedCallback();
 });
+
+test("a peer written later in a sensor's attributes is found within a minute", async () => {
+  let at = NOW;
+  const later = load({ now: () => at });
+  const hass = (peers) => ({ ...makeHass({ devices: {} }), states: { "sensor.wireguard": st("sensor.wireguard", "OK", peers) } });
+  const card = new later.cards["vpn-card"]();
+  card.setConfig({ type: "custom:vpn-card" });
+  card.hass = hass({});
+  assert.equal(card._items.peers.length, 0);
+  at += MIN;
+  card.hass = hass({ alex: { latest_handshake: at / 1000, transfer_rx: 1, transfer_tx: 1 } });
+  assert.deepEqual(json(card._items.peers.map((p) => p.name)), ["alex"]);
+});
