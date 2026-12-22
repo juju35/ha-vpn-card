@@ -80,7 +80,7 @@ Click the button below to add the repository directly:
 
 [![Add to the Marketplace](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=juju35&repository=ha-vpn-card&category=plugin)
 
-Then click **Install** and restart Home Assistant.
+Then click **Install**, and reload your browser when the Marketplace asks you to.
 
 Or manually:
 
@@ -154,6 +154,8 @@ type: custom:vpn-mini-card
 | `animations` | boolean | `true` | The dashes running in the tunnels |
 | `zoom` | boolean | `true` | Mini card: the zoom button |
 | `language` | string | Home Assistant's | Advanced: one of the [languages](#translations) |
+
+Both cards take every option; the mini card uses the ones of its sections once zoomed in. Only `zoom` is its own.
 
 Each item of `peers` names a peer found, by `device`, `entity` or `peer`, or makes a new one from an `entity`:
 
