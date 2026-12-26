@@ -1,6 +1,6 @@
 {
   "name": "ha-vpn-card",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Lovelace card for Home Assistant VPNs: Tailscale, WireGuard and NetBird peers, last handshake, exit node, traffic and dropped nodes.",
   "repository": {
     "type": "git",
