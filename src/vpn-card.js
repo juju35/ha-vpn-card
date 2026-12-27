@@ -618,7 +618,7 @@ class VpnCard extends RcCard {
 
   _bindAfter(root) {
     const on = (sel, fn) => {
-      for (const b of root.querySelectorAll(sel) || []) b.addEventListener("click", () => fn(b.dataset));
+      for (const b of root.querySelectorAll(sel) || []) rcOn(b, "click", () => fn(b.dataset));
     };
     on("[data-id]", (d) => rcMoreInfo(this, d.id));
     on("[data-mute]", (d) => this._mute(d.mute));
@@ -832,7 +832,7 @@ class VpnMiniCard extends rcMini(VpnCard, "vpn-mini-card", "") {
     super._bindAfter(root);
     // A network: the full card, its list open.
     for (const b of root.querySelectorAll("[data-zoom]") || [])
-      b.addEventListener("click", () => {
+      rcOn(b, "click", () => {
         this._zoomed = true;
         this._open_list = true;
         this._sig = null;
